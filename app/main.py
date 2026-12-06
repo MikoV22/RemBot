@@ -92,8 +92,8 @@ def update_task(task_id: int, task_in: TaskUpdate, db: Session = Depends(get_db)
         raise HTTPException(status_code=404, detail="Task not found")
     if task_in.done is not None:
         task.done = task_in.done
-        if task_in.done == True:
-            task.done_at = datetime.now
+        if task_in.done:
+            task.done_at = datetime.now()
         else:
             task.done_at = None
     if task_in.due_date is not None:
