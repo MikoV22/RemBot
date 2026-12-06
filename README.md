@@ -28,7 +28,7 @@ Courses  →  Kaggle: Pandas  →  Lesson 1, Lesson 2
 - [x] Relational data model: goals and tasks (one-to-many, foreign key, cascade delete)
 - [x] Full CRUD for goals
 - [x] Input validation with Pydantic (`422` for invalid data) and proper status codes (`201`, `404`)
-- [ ] CRUD for tasks and marking tasks as done
+- [x] CRUD for tasks and marking tasks as done
 - [ ] Progress statistics per goal
 - [ ] Unit tests (pytest) and CI (GitHub Actions)
 - [ ] Discord bot with reminders
