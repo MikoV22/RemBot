@@ -28,7 +28,7 @@ Courses  →  Kaggle: Pandas  →  Lesson 1, Lesson 2
 - [x] Relational data model: goals and tasks (one-to-many, foreign key, cascade delete)
 - [x] Full CRUD for goals
 - [x] Input validation with Pydantic (`422` for invalid data) and proper status codes (`201`, `404`)
-- [x] CRUD for tasks and marking tasks as done
+- [x] CRUD for tasks and marking tasks as done (with completion timestamp)
 - [ ] Progress statistics per goal
 - [ ] Unit tests (pytest) and CI (GitHub Actions)
 - [ ] Discord bot with reminders
@@ -39,14 +39,31 @@ Courses  →  Kaggle: Pandas  →  Lesson 1, Lesson 2
 
 ## API endpoints
 
+### Goals
+
 | Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/health` | Health check |
 | `GET` | `/api/goals` | List all goals |
 | `POST` | `/api/goals` | Create a goal |
 | `GET` | `/api/goals/{goal_id}` | Get a single goal |
 | `PATCH` | `/api/goals/{goal_id}` | Update a goal |
 | `DELETE` | `/api/goals/{goal_id}` | Delete a goal and its tasks |
+
+### Tasks
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/goals/{goal_id}/tasks` | List tasks of a goal |
+| `POST` | `/api/goals/{goal_id}/tasks` | Add a task to a goal |
+| `GET` | `/api/tasks/{task_id}` | Get a single task |
+| `PATCH` | `/api/tasks/{task_id}` | Update a task or mark it as done |
+| `DELETE` | `/api/tasks/{task_id}` | Delete a task |
+
+### Other
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/health` | Health check |
 
 ## Getting started
 
